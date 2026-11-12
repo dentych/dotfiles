@@ -4,12 +4,16 @@ function opacity
         set -f term kitty
         set -f file ~/.config/kitty/opacity.conf
         set -f pattern 'background_opacity\s+(?<current>\S+)'
+    else if set -q GHOSTTY_RESOURCES_DIR
+        set -f term ghostty
+        set -f file ~/.config/ghostty/opacity
+        set -f pattern 'background-opacity\s*=\s*(?<current>\S+)'
     else if set -q ALACRITTY_WINDOW_ID; or set -q ALACRITTY_SOCKET
         set -f term alacritty
         set -f file ~/.config/alacritty/opacity.toml
         set -f pattern 'opacity\s*=\s*(?<current>\S+)'
     else
-        echo "opacity: unsupported terminal (expected kitty or alacritty)" >&2
+        echo "opacity: unsupported terminal (expected kitty, ghostty or alacritty)" >&2
         return 1
     end
 
@@ -47,6 +51,12 @@ function opacity
                 return 1
             end
             kitten @ set-background-opacity --all $value
+        case ghostty
+            printf 'background-opacity = %s\n' $value >$file
+            pkill -USR2 -x ghostty
+            if test (uname) = Darwin
+                echo "opacity: saved; Ghostty on macOS only applies opacity after a full restart" >&2
+            end
         case alacritty
             printf '[window]\nopacity = %s\n' $value >$file
     end

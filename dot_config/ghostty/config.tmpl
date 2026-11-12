@@ -1,0 +1,46 @@
+# Mirrors ~/.config/kitty/kitty.conf
+# Reload with cmd+shift+, (ctrl+shift+, on Linux) or SIGUSR2
+
+# Written by the `opacity` fish function
+config-file = ?opacity
+
+term = xterm-256color
+{{- if eq .chezmoi.os "darwin" }}
+# Match Alacritty: force a valid locale so perl/locale doesn't warn over SSH
+env = LANG=en_US.UTF-8
+env = LC_CTYPE=en_US.UTF-8
+{{- end }}
+
+# Window
+window-decoration = none
+window-padding-x = 8
+window-padding-y = 8
+macos-option-as-alt = true
+confirm-close-surface = false
+window-show-tab-bar = never
+
+# Colors
+theme = Kitty Default
+
+# Font
+font-family = JetBrainsMono Nerd Font Mono
+{{- if eq .chezmoi.os "linux" }}
+font-size = 12
+{{- else }}
+font-size = 14
+# Approximate Kitty's brighter light-on-dark text rendering on macOS
+alpha-blending = linear
+{{- end }}
+
+# Cursor
+cursor-style = bar
+cursor-style-blink = false
+# Keep shell integration from overriding the cursor shape
+shell-integration-features = no-cursor
+
+# Selection
+copy-on-select = clipboard
+
+# Keyboard
+# Shift+Enter for newline (useful in Claude Code)
+keybind = shift+enter=text:\n
