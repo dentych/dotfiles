@@ -60,7 +60,6 @@ tooltip label {
 #workspaces,
 #submap,
 #window,
-#mpd,
 #idle_inhibitor,
 #pulseaudio,
 #network,
@@ -144,7 +143,6 @@ window#waybar.empty #window {
 #idle_inhibitor { color: @subtext0; }
 #language       { color: @pink; }
 #keyboard-state { color: @sky; }
-#mpd            { color: @teal; }
 #custom-media   { color: @green; min-width: 100px; }
 
 #temperature.critical { color: @crust; background-color: @red; }
@@ -188,12 +186,6 @@ window#waybar.empty #window {
 #power-profiles-daemon.performance { color: @red; }
 #power-profiles-daemon.balanced    { color: @blue; }
 #power-profiles-daemon.power-saver  { color: @green; }
-
-/* --- MPD states ----------------------------------------------------------- */
-
-#mpd.disconnected { color: @red; }
-#mpd.stopped      { color: @overlay0; }
-#mpd.paused       { color: @subtext0; }
 
 /* --- Media ---------------------------------------------------------------- */
 
