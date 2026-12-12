@@ -212,6 +212,7 @@ hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(browser))
 {{- if eq .chezmoi.hostname "tower" }}
 hl.bind(mainMod .. " + S",      hl.dsp.exec_cmd("steam"))
+hl.bind(mainMod .. " + G",      hl.dsp.exec_cmd("signal-desktop"))
 {{ end -}}
 hl.bind(mainMod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu))
